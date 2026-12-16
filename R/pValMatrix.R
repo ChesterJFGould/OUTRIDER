@@ -75,7 +75,8 @@ pValMatrix <- function(ods, alternative, BPPARAM){
             mu=mu, normF=normF, alternative=alternative, BPPARAM=BPPARAM)
     
     pValMat <- 
-    pValue(ods) <- matrix(unlist(pValMat), nrow=length(ods), byrow=TRUE)
+    # pValue(ods) <- matrix(unlist(pValMat), nrow=length(ods), byrow=TRUE)
+    assay(ods, 'pValue', withDimnames=FALSE) <- matrix(unlist(pValMat), nrow=length(ods), byrow=TRUE)
     validObject(ods)
     return(ods)
 }

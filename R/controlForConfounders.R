@@ -31,7 +31,7 @@
 #' 
 #' @export
 controlForConfounders <- function(ods, q,
-                    implementation=c('autoencoder', 'pca', 'peer'),
+                    implementation=c('autoencoder', 'nonlinear_autoencoder', 'pca', 'peer'),
                     BPPARAM=bpparam(), ...){
     
     # error checking
@@ -58,6 +58,8 @@ controlForConfounders <- function(ods, q,
     aeFun <- switch(implementation,
         autoencoder = { 
                 function(ods, q, ...){ fitAutoencoder(ods, q, ...) } },
+        nonlinear_autoencoder = { 
+                function(ods, q, ...){ fitNonlinearAutoencoder(ods, q, ...) } },
         peer        = { 
                 function(ods, q, BPPARAM, ...){ peer(ods, ...) } },
         pca         = { 

@@ -1,5 +1,6 @@
 // https://stackoverflow.com/questions/35923787/fast-large-matrix-multiplication-in-r
 // [[Rcpp::depends(RcppArmadillo)]]
+// [[Rcpp::plugins(cpp14)]]
 
 #include <RcppArmadillo.h>
 #include <Rcpp.h>

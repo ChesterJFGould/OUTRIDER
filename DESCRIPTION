@@ -29,7 +29,6 @@ biocViews: RNASeq, Transcriptomics, Alignment, Sequencing, GeneExpression,
 License: MIT + file LICENSE
 NeedsCompilation: yes
 Encoding: UTF-8
-RoxygenNote: 6.1.0
 Depends:
     R (>= 3.4), 
     BiocParallel,
@@ -61,7 +60,9 @@ Imports:
     scales,
     splines,
     stats,
-    utils
+    utils,
+    tensorflow,
+    keras3
 Suggests: 
     testthat,
     knitr,
@@ -104,3 +105,5 @@ Collate:
     thetaMethodOfMoments.R
     controlForConfounders.R
     lossNGradientRVersion.R
+    nonlinearAutoencoder.R
+Config/roxygen2/version: 8.1.2

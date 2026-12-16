@@ -8,7 +8,7 @@
 #' This function is adapted from the DESeq2:::trimmedCellVariance
 #' to only one factor. This reduces some computation
 #'   
-#' @noRd
+#' @export
 robustMethodOfMomentsOfTheta <- function(cts, maxTheta, minTheta, minMu=0.01){
     
     mue <- apply(cts, 1, mean, trim=1/8)

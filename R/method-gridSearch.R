@@ -141,7 +141,7 @@ findInjectZscore <- function(ods, freq=1E-2,
 #' @param inj injection strategy.
 #'
 #' @return and OutriderDataSet with artificially corrupted counts.
-#' @noRd
+#' @export
 injectOutliers <- function(ods, freq, zScore, inj, lnorm, logsd){
     # copy true counts to be able to acces them in the loss later
     assays(ods)[['trueCounts']] <- counts(ods)
@@ -195,9 +195,10 @@ injectOutliers <- function(ods, freq, zScore, inj, lnorm, logsd){
         }
     }
     # save coruppted counts and index of corruption into ods
-    assay(ods, 'counts') <- matrix(as.integer(counts),nrow(ods))
-    assay(ods, 'trueCorruptions') <- index
-    assay(ods, 'injectedZscore') <- zScore
+    assay(ods, 'counts', withDimnames=FALSE) <- matrix(as.integer(counts),nrow(ods))
+    assay(ods, 'trueCorruptions', withDimnames=FALSE) <- index
+    assay(ods, 'injectedZscore', withDimnames=FALSE) <- zScore
+    assay(ods, 'inj_mask', withDimnames=FALSE) <- index
     return(ods)
 }
 
